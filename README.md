@@ -20,6 +20,9 @@ A FastAPI-based MCP (Model Context Protocol) server for Salesforce Agentforce Re
 3. **createPermissionSet**: Create a new permission set
    - Parameters: `ps_name`, `ps_label`
 
+4. **generateAgentForceRegistryURL**: Generate URL for AgentForce registry
+   - Parameters: `is_sandbox` (optional, default false)
+
 ## Setup
 
 1. Install dependencies:

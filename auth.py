@@ -13,8 +13,12 @@ PASSWORD = os.getenv("SALESFORCE_PASSWORD")
 access_token = None
 instance_url = None
 
+
 def authenticate():
     global access_token, instance_url
+
+    if not all([TOKEN_URL, CLIENT_ID, CLIENT_SECRET, USERNAME, PASSWORD]):
+        raise Exception("❌ Missing environment variables")
 
     response = requests.post(
         TOKEN_URL,
@@ -24,7 +28,8 @@ def authenticate():
             "client_secret": CLIENT_SECRET,
             "username": USERNAME,
             "password": PASSWORD
-        }
+        },
+        timeout=10
     ).json()
 
     if "access_token" not in response:
@@ -33,10 +38,12 @@ def authenticate():
     access_token = response["access_token"]
     instance_url = response["instance_url"]
 
+
 def get_access_token():
     if not access_token:
         authenticate()
     return access_token
+
 
 def get_instance_url():
     if not instance_url:
